@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-world="overworld">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triworld Client</title>
+<meta name="description" content="Download Triworld Client, a Minecraft launcher for Windows.">
+<meta property="og:title" content="Triworld Client">
+<meta property="og:description" content="A Minecraft launcher for Windows.">
+<meta name="theme-color" content="#181B19">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <canvas id="land" aria-hidden="true"></canvas>
+  <canvas id="air" aria-hidden="true"></canvas>
+
+  <fieldset class="worlds">
+    <legend class="hidden">Background</legend>
+    <label title="Overworld"><input type="radio" name="world" value="overworld" aria-label="Overworld" checked><canvas width="16" height="16"></canvas></label>
+    <label title="Nether"><input type="radio" name="world" value="nether" aria-label="Nether"><canvas width="16" height="16"></canvas></label>
+    <label title="The End"><input type="radio" name="world" value="end" aria-label="The End"><canvas width="16" height="16"></canvas></label>
+  </fieldset>
+
+  <div class="intro">
+    <h1><span class="name" data-pixel>Triworld</span> <span class="client" data-pixel>Client</span></h1>
+    <a class="download" href="https://github.com/trishamine/triworld-client-updates-website/releases/latest/download/Triworld-Client.exe"><span data-pixel>Download for Windows</span></a>
+  </div>
+</main>
+<footer>
+  <span>For Windows 10 and 11</span>
+  <span>Not affiliated with Mojang or Microsoft.</span>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

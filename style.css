@@ -1,0 +1,64 @@
+/* Colours come from src/theme.rs, one palette per world. */
+:root {
+  --bg: #202421; --line: #0B0D0C; --text: #F2F4EF; --muted: #A6B0A5; --sky: #4673A0;
+  --accent: #3C8527; --accent-hover: #4E903B; --accent-hi: #5FB33F; --accent-lo: #255A17; --on-accent: #FFFFFF;
+  color-scheme: dark;
+}
+[data-world="nether"] {
+  --bg: #251C1D; --line: #0D0808; --text: #F7EFEC; --muted: #B9A4A1; --sky: #3A0D0C;
+  --accent: #B83422; --accent-hover: #BE4636; --accent-hi: #E86A3A; --accent-lo: #741B12;
+}
+[data-world="end"] {
+  --bg: #1F1C28; --line: #0A0810; --text: #F3F0F8; --muted: #ABA3BD; --sky: #140F20;
+  --accent: #D9DB9C; --accent-hover: #DCDEA5; --accent-hi: #F3F5C8; --accent-lo: #96986A; --on-accent: #241D33;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
+  background: var(--bg); color: var(--text);
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+main { position: relative; flex: 1; min-height: 340px; overflow: hidden; background: var(--sky); }
+#land, #air { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; }
+
+/* --s is the size of one letter pixel. site.js rounds it to whole screen pixels. */
+.intro { position: relative; padding: clamp(40px, 10vh, 130px) clamp(20px, 6vw, 110px) 40px; }
+h1 { font-size: 48px; line-height: 1.1; }
+h1 span { display: block; }
+.name { --s: clamp(7px, min(1.1vw, 1.7vh), 16px); }
+.client { --s: clamp(4px, min(.5vw, .8vh), 7px); margin-top: calc(var(--s) * 4); }
+svg { display: block; overflow: visible; fill: currentColor; shape-rendering: crispEdges; }
+h1 svg { filter: drop-shadow(var(--u) var(--u) 0 rgb(0 0 0 / .59)); }
+
+.download {
+  --s: clamp(2px, .28vw, 4px);
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: clamp(24px, 5vh, 60px); min-height: 72px; padding: 4px 32px 8px;
+  color: var(--on-accent); background: var(--accent); text-decoration: none; font-weight: 600; font-size: 20px;
+  border: 2px solid var(--line);
+  box-shadow: inset 0 2px var(--accent-hi), inset 0 -4px var(--accent-lo);
+}
+.download:hover { background: var(--accent-hover); }
+.download:active { box-shadow: inset 0 2px var(--accent-lo); padding-block: 6px; }
+.download:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.worlds { position: absolute; z-index: 1; top: 24px; right: 24px; display: flex; gap: 8px; border: 0; padding: 0; }
+.worlds label { position: relative; width: 48px; height: 48px; padding: 2px; background: var(--line); cursor: pointer; }
+.worlds input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.worlds canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.worlds label:hover, .worlds label:has(:checked) { padding: 4px; }
+.worlds label:has(:checked) { background: var(--text); }
+.worlds label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+
+footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+  padding: 16px clamp(20px, 6vw, 110px); border-top: 2px solid var(--line); color: var(--muted);
+}
+
+/* The world picker gets its own row once the title needs the full width. */
+@media (max-width: 640px) {
+  .intro { padding-top: 112px; }
+}
